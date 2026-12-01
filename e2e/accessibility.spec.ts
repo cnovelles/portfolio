@@ -77,3 +77,10 @@ test("back to top returns to the top of the page", async ({ page }) => {
   await page.getByRole("link", { name: "Back to top" }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test("the footer stays at the bottom of a short page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1400 });
+  await page.goto("/this-page-does-not-exist");
+  const bottom = await page.locator("footer").evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(Math.round(bottom)).toBe(1400);
+});

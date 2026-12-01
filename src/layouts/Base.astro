@@ -47,7 +47,7 @@ const navLinks = [
     </script>
     <Seo title={title} description={description} path={path} image={image} />
   </head>
-  <body class="min-h-screen bg-bg font-sans text-ink antialiased">
+  <body class="flex min-h-dvh flex-col bg-bg font-sans text-ink antialiased">
     <div id="top"></div>
     <a
       href="#main"
@@ -90,10 +90,10 @@ const navLinks = [
         <ThemeToggle client:load />
       </div>
     </header>
-    <main id="main" tabindex="-1" class="mx-auto max-w-5xl px-6 focus:outline-none sm:px-10">
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-6 focus:outline-none sm:px-10">
       <slot />
     </main>
-    <footer class="mx-auto max-w-5xl border-t border-line px-6 py-10 text-[0.9375rem] text-muted sm:px-10">
+    <footer class="mx-auto w-full max-w-5xl border-t border-line px-6 py-10 text-[0.9375rem] text-muted sm:px-10">
       <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <p>
           © {new Date().getFullYear()} Christian Gonzalez Lopez. Built with Astro, React, and Tailwind.{" "}
