@@ -15,7 +15,7 @@ const groups = getSkillGroups();
   <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {
       groups.map((group) => (
-        <div class="rounded-2xl border border-line p-6">
+        <div class="rounded border border-line p-6">
           <h3 class="font-display text-xl font-semibold tracking-[-0.01em]">{group.name}</h3>
           {group.description && <p class="mt-1 text-[0.9375rem] text-muted">{group.description}</p>}
           <ul class="mt-4 flex flex-wrap gap-2">
